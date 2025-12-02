@@ -58,7 +58,20 @@
     <div id="participant-entry" class="container" style="display: none;">
         <h1>Добро пожаловать!</h1>
         <input type="text" id="participant-name" placeholder="Введите ваше имя">
-        <button id="join-quiz-btn">Присоединиться</button>
+        <div id="avatar-selection">
+            <p>Выберите аватарку:</p>
+            <button class="avatar-btn" data-avatar="😀">😀</button>
+            <button class="avatar-btn" data-avatar="😎">😎</button>
+            <button class="avatar-btn" data-avatar="🤓">🤓</button>
+            <button class="avatar-btn" data-avatar="😊">😊</button>
+            <button class="avatar-btn" data-avatar="🥳">🥳</button>
+        </div>
+        <button id="join-quiz-btn" disabled>Присоединиться</button>
+    </div>
+
+    <div id="waiting-room" class="container" style="display: none;">
+        <h1>Ожидание начала квиза</h1>
+        <p id="waiting-message">Квиз скоро начнется...</p>
     </div>
 
     <div id="quiz-container" class="container" style="display: none;">

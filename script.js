@@ -6,6 +6,7 @@ let participants = [];
 let timerInterval = null;
 let timeLeft = 0;
 let isTeacher = false;
+let selectedAvatar = '😀';
 const channel = new BroadcastChannel('quiz-channel');
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -17,7 +18,19 @@ document.addEventListener('DOMContentLoaded', () => {
             loadQuizData(currentQuizId);
         }
     });
+    setupAvatarSelection();
 });
+
+function setupAvatarSelection() {
+    document.querySelectorAll('.avatar-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.avatar-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedAvatar = btn.dataset.avatar;
+            document.getElementById('join-quiz-btn').disabled = false;
+        });
+    });
+}
 
 function setupEventListeners() {
     document.getElementById('login-btn').addEventListener('click', login);
@@ -114,7 +127,7 @@ function selectQuiz(index) {
 }
 
 function generateQRCode() {
-    const url = window.location.href + '?quiz=' + currentQuizId;
+    const url = window.location.origin + '/screen.html?quiz=' + currentQuizId;
     document.getElementById('qrcode').innerHTML = '';
     new QRCode(document.getElementById('qrcode'), url);
 }
@@ -135,13 +148,13 @@ function startQuiz() {
 function joinQuiz() {
     const name = document.getElementById('participant-name').value;
     if (name) {
-        const participant = { name, score: 0 };
+        const participant = { name, avatar: selectedAvatar, score: 0 };
         const quizzes = JSON.parse(localStorage.getItem('quizzes') || '[]');
         quizzes[currentQuizId].participants.push(participant);
         localStorage.setItem('quizzes', JSON.stringify(quizzes));
         channel.postMessage({ type: 'quiz-update' });
         document.getElementById('participant-entry').style.display = 'none';
-        document.getElementById('quiz-container').style.display = 'block';
+        document.getElementById('waiting-room').style.display = 'block';
         listenToQuiz();
     }
 }
@@ -153,9 +166,19 @@ function loadQuizData(quizIndex) {
     currentQuestionIndex = quiz.currentQuestion;
     timeLeft = quiz.timeLeft;
     document.getElementById('current-quiz-title').textContent = quiz.title;
-    if (quiz.status === 'active' && currentQuestionIndex >= 0 && currentQuestionIndex < quiz.questions.length) {
+    if (quiz.status === 'waiting') {
+        document.getElementById('waiting-room').style.display = 'block';
+        document.getElementById('quiz-container').style.display = 'none';
+        document.getElementById('results').style.display = 'none';
+    } else if (quiz.status === 'active' && currentQuestionIndex >= 0 && currentQuestionIndex < quiz.questions.length) {
+        document.getElementById('waiting-room').style.display = 'none';
+        document.getElementById('quiz-container').style.display = 'block';
+        document.getElementById('results').style.display = 'none';
         showQuestion(quiz.questions[currentQuestionIndex]);
     } else if (quiz.status === 'finished') {
+        document.getElementById('waiting-room').style.display = 'none';
+        document.getElementById('quiz-container').style.display = 'none';
+        document.getElementById('results').style.display = 'block';
         showResults();
     }
 }
