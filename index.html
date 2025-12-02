@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система Квизов</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="login-container" class="container">
+        <h1>Вход в систему квизов</h1>
+        <input type="password" id="code-input" placeholder="Введите код доступа">
+        <button id="login-btn">Войти</button>
+        <p id="error-msg" style="color: red; display: none;">Неверный код</p>
+    </div>
+
+    <div id="teacher-panel" class="container" style="display: none;">
+        <h1>Личный кабинет учителя</h1>
+        <div id="quiz-list">
+            <h2>Ваши квизы</h2>
+            <ul id="quizzes"></ul>
+        </div>
+        <button id="create-quiz-btn">Создать новый квиз</button>
+        <div id="quiz-form" style="display: none;">
+            <h2>Создание квиза</h2>
+            <input type="text" id="quiz-title" placeholder="Название квиза">
+            <input type="number" id="question-time" placeholder="Время на вопрос (сек)" min="1">
+            <div id="questions">
+                <div class="question">
+                    <input type="text" class="question-text" placeholder="Вопрос">
+                    <input type="text" class="option1" placeholder="Вариант 1">
+                    <input type="text" class="option2" placeholder="Вариант 2">
+                    <input type="text" class="option3" placeholder="Вариант 3">
+                    <input type="text" class="option4" placeholder="Вариант 4">
+                    <select class="correct-answer">
+                        <option value="0">Вариант 1</option>
+                        <option value="1">Вариант 2</option>
+                        <option value="2">Вариант 3</option>
+                        <option value="3">Вариант 4</option>
+                    </select>
+                    <button class="remove-question">Удалить вопрос</button>
+                </div>
+            </div>
+            <button id="add-question-btn">Добавить вопрос</button>
+            <button id="save-quiz-btn">Сохранить квиз</button>
+        </div>
+    </div>
+
+    <div id="quiz-start" class="container" style="display: none;">
+        <h1 id="quiz-title-display"></h1>
+        <p>Сканируйте QR код для участия:</p>
+        <div id="qrcode"></div>
+        <button id="start-quiz-btn">Начать квиз</button>
+    </div>
+
+    <div id="participant-entry" class="container" style="display: none;">
+        <h1>Добро пожаловать!</h1>
+        <input type="text" id="participant-name" placeholder="Введите ваше имя">
+        <button id="join-quiz-btn">Присоединиться</button>
+    </div>
+
+    <div id="quiz-container" class="container" style="display: none;">
+        <h1 id="current-quiz-title"></h1>
+        <div id="timer">Время: <span id="time-left"></span></div>
+        <div id="question-display">
+            <p id="question-text"></p>
+            <div id="options"></div>
+        </div>
+        <button id="next-btn" style="display: none;">Следующий вопрос</button>
+    </div>
+
+    <div id="results" class="container" style="display: none;">
+        <h1>Результаты</h1>
+        <ul id="leaderboard"></ul>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
