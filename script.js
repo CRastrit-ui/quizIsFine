@@ -127,7 +127,7 @@ function selectQuiz(index) {
 }
 
 function generateQRCode() {
-    const url = window.location.origin + '/screen.html?quiz=' + currentQuizId;
+    const url = window.location.origin + '/index.html?quiz=' + currentQuizId;
     document.getElementById('qrcode').innerHTML = '';
     new QRCode(document.getElementById('qrcode'), url);
 }
